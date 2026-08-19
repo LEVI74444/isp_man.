@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>إضافة مدير مزود</h1><form method="post" class="card card-body shadow-sm">
+<label class="form-label">اسم المستخدم</label><input name="username" class="form-control mb-3" required>
+<label class="form-label">كلمة المرور</label><input type="password" name="password" class="form-control mb-3" minlength="8" required>
+<label class="form-label">المزود</label><select name="provider_id" class="form-select mb-3" required>{% for p in providers %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+<button class="btn btn-primary">حفظ</button></form>{% endblock %}

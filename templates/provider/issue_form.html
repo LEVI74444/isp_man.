@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>{{ 'تعديل بلاغ' if issue.id else 'إضافة بلاغ' }}</h1><form method="post" class="card card-body shadow-sm">
+<label class="form-label">العميل</label><select name="client_id" class="form-select mb-3" required>{% for c in clients %}<option value="{{ c.id }}" {% if issue.client_id==c.id %}selected{% endif %}>{{ c.full_name }}</option>{% endfor %}</select>
+<label class="form-label">الوصف</label><textarea name="description" class="form-control mb-3" rows="5" required>{{ issue.description or '' }}</textarea>
+<label class="form-label">الحالة</label><select name="status" class="form-select mb-3"><option value="open" {% if issue.status=='open' %}selected{% endif %}>مفتوح</option><option value="in_progress" {% if issue.status=='in_progress' %}selected{% endif %}>قيد المعالجة</option><option value="closed" {% if issue.status=='closed' %}selected{% endif %}>مغلق</option></select>
+<button class="btn btn-primary">حفظ</button></form>{% endblock %}

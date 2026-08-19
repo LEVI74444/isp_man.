@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}ISP Man - تسجيل الدخول{% endblock %}
+{% block content %}<div class="login-wrap"><div class="card shadow-lg border-0"><div class="card-body p-4 p-md-5">
+<h1 class="text-center text-primary fw-bold">ISP Man</h1><p class="text-center text-muted">نظام إدارة مزودي خدمة الإنترنت</p>
+<form method="post"><div class="mb-3"><label class="form-label">اسم المستخدم</label><input name="username" class="form-control" required autofocus></div>
+<div class="mb-4"><label class="form-label">كلمة المرور</label><input name="password" type="password" class="form-control" required></div>
+<button class="btn btn-primary w-100">تسجيل الدخول</button></form>
+</div></div></div>{% endblock %}

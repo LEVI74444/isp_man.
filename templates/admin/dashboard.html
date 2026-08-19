@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}لوحة المدير - ISP Man{% endblock %}
+{% block content %}<h1 class="mb-4">لوحة تحكم المدير</h1>
+<div class="row g-3 mb-4">
+{% for label,value,cls in [('إجمالي المزودين',total_providers,'primary'),('إجمالي العملاء',total_clients,'success'),('إجمالي الفواتير',total_bills,'warning'),('إجمالي البلاغات',total_issues,'danger')] %}
+<div class="col-6 col-xl-3"><div class="card stat {{ cls }} shadow-sm"><div class="card-body"><div>{{ label }}</div><strong>{{ value }}</strong></div></div></div>{% endfor %}
+</div><div class="card shadow-sm"><div class="card-body"><h5>المزودون</h5><div class="table-responsive"><table class="table align-middle"><thead><tr><th>المزود</th><th>جهة الاتصال</th><th>الاشتراك</th></tr></thead><tbody>
+{% for p in providers %}<tr><td>{{ p.name }}</td><td>{{ p.contact or '—' }}</td><td>{% if p.subscription_expiry_date %}{% if p.subscription_expiry_date < today %}<span class="badge bg-danger">منتهي</span>{% elif p.subscription_expiry_date <= soon %}<span class="badge bg-warning text-dark">قريب الانتهاء</span>{% else %}<span class="badge bg-success">ساري</span>{% endif %} {{ p.subscription_expiry_date.strftime('%Y-%m-%d') }}{% else %}غير محدد{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></div></div>{% endblock %}

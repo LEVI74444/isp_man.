@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h1 class="mb-4">لوحة التحكم</h1><div class="row g-3">
+{% for label,value,cls in [('إجمالي العملاء',total_clients,'primary'),('الفواتير غير المدفوعة',unpaid_bills,'warning'),('البلاغات المفتوحة',open_issues,'danger'),('إجمالي المستحق',('%.2f'|format(outstanding)) ~ ' USD','success')] %}
+<div class="col-6 col-xl-3"><div class="card stat {{ cls }} shadow-sm"><div class="card-body"><div>{{ label }}</div><strong>{{ value }}</strong></div></div></div>{% endfor %}</div>{% endblock %}

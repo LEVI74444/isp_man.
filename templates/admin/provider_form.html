@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>{{ 'تعديل مزود' if provider.id else 'إضافة مزود' }}</h1><form method="post" class="card card-body shadow-sm">
+<label class="form-label">اسم المزود</label><input name="name" class="form-control mb-3" value="{{ provider.name or '' }}" required>
+<label class="form-label">معلومات الاتصال</label><input name="contact" class="form-control mb-3" value="{{ provider.contact or '' }}">
+<label class="form-label">تاريخ انتهاء الاشتراك</label><input type="date" name="subscription_expiry_date" class="form-control mb-3" value="{{ provider.subscription_expiry_date or '' }}">
+<div><button class="btn btn-primary">حفظ</button> <a class="btn btn-secondary" href="{{ url_for('providers') }}">إلغاء</a></div></form>{% endblock %}
